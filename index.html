@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEMI</title>
+<meta name="theme-color" content="#0A1828">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F9;--surface:#FFFFFF;--ink:#0D1B2E;--muted:#5B6B80;--line:#DCE3EC;--navy:#0C1C2F;--navy2:#173A5E;--teal:#1FA3BA;--gold:#F3B94A;--gold2:#E58A2E;--bad:#B23A3A;--bad-soft:#F8E1E1;--ok:#1C7A4A;--ok-soft:#DCF1E4;--r:18px;
+  --f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;--fd:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131F;--surface:#0F1E31;--ink:#E6EFF8;--muted:#97ABC2;--line:#1D3550;--teal:#46C7DA;--gold:#F5C25C;--bad-soft:#3C1D22;--bad:#F28B82;--ok-soft:#0F3528;--ok:#4FD39A}}
+:root[data-theme="dark"]{--bg:#08131F;--surface:#0F1E31;--ink:#E6EFF8;--muted:#97ABC2;--line:#1D3550;--teal:#46C7DA;--gold:#F5C25C;--bad-soft:#3C1D22;--bad:#F28B82;--ok-soft:#0F3528;--ok:#4FD39A}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--f);color:var(--ink);background:var(--navy);min-height:100dvh;-webkit-font-smoothing:antialiased}
+.wrap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70vmax 50vmax at 100% 0%,rgba(31,163,186,.22),transparent 60%),radial-gradient(60vmax 45vmax at 0% 100%,rgba(243,185,74,.14),transparent 60%),var(--navy)}
+.box{width:100%;max-width:400px;background:var(--surface);border-radius:24px;padding:26px 22px;display:grid;gap:14px;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+.logo{display:grid;justify-items:center;gap:10px;margin-bottom:4px}
+.logo img{width:64px;height:64px;border-radius:18px;box-shadow:0 8px 22px rgb(10 24 40/.3)}
+.logo h1{margin:0;font:700 1.5rem/1 var(--fd);letter-spacing:.22em;color:var(--ink)}
+.lede{margin:0;text-align:center;color:var(--muted);font-size:.95rem;line-height:1.6}
+label{font-size:.85rem;font-weight:600;color:var(--muted)}
+.field{display:grid;gap:6px}
+input{font:600 1.1rem var(--f);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;width:100%;text-align:center;direction:ltr;outline:none}
+input:focus{border-color:var(--teal)}
+input.pin{letter-spacing:.5em;font-size:1.4rem}
+.btn{font:700 1rem var(--f);border:0;border-radius:14px;padding:13px 16px;cursor:pointer;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1B1405;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.link{background:none;border:0;color:var(--teal);font:600 .9rem var(--f);cursor:pointer;text-decoration:underline;justify-self:center;padding:4px}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.6}
+.note{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--muted);line-height:1.6}
+.check{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--muted);justify-content:center}
+.check input{width:auto}
+.spin{width:48px;height:48px;justify-self:center;background:url("brand/loader.svg") center/contain no-repeat;border-radius:12px}
+.cards{display:grid;gap:12px}
+.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.card .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:none}
+.card .ic svg{width:28px;height:28px}
+.card b{display:block;font-size:1.08rem}
+.card span{font-size:.85rem;color:var(--muted)}
+.ic.p{background:#173A5E;color:#fff}.ic.t{background:#1FA3BA;color:#fff}.ic.s{background:#F3B94A;color:#1B1405}
+.who{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}
+.ver{text-align:center;font-size:.75rem;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<script>try{var t=localStorage.getItem("j3-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div class="wrap"><div class="box" id="box"><div class="spin"></div></div></div>
+<script>
+/* ============================================================
+   NEMI — الصفحة الرئيسية + الدخول الموحّد (صيدلية 983 · التدريب · SKILLOPEDIA)
+   كل منصة بترد من بياناتها هي. الصفحة دي بتحط توكن كل منصة في مكانه وتفتح المنصة زي ما هي.
+   ============================================================ */
+const HUB_VERSION = '1.0';
+const SYS = {
+  p: { name: 'صيدلية 983', sub: 'إدارة الصيدلية', path: '/pharmacy-983/', api: 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec', pinLen: 6 },
+  t: { name: 'التدريب', sub: 'منصة تدريب الصيادلة', path: '/jeddah-training-platform/', api: 'https://script.google.com/macros/s/AKfycbwBa6a4GSJ2ByCvcvQG8teZKMdTlaesyoyM1rl0rRfkCXhEivPZQDO8HBwqbQCoBCN6/exec', pinLen: 4 }
+};
+const ORDER = ['p', 't'];
+const ICON = {
+  p: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
+  t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const digits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+const L = { step: 'id', id: '', who: {}, err: '', busy: false, remember: true, pin: '' };
+const Q = new URLSearchParams(location.search);
+
+async function api(k, action, body) {
+  let r;
+  try { r = await fetch(SYS[k].api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, appUrl: location.origin + SYS[k].path }, body || {})) }); }
+  catch (e) { throw new Error('مفيش اتصال بالنت. جرّب تاني.'); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error('السيرفر ما ردّش. جرّب تاني بعد شوية.'); }
+  if (!j.ok) { const er = new Error(j.error || 'حصل خطأ.'); er.code = j.error; throw er; }
+  return j;
+}
+/* ---------- التوكنات: كل منصة في مكانها (نفس الـ origin) ---------- */
+const ls = { get: k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v, keep) => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); (keep ? localStorage : sessionStorage).setItem(k, v); } catch (e) { } },
+  del: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { } } };
+async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function saveTok(k, r, pin) {
+  const keep = L.remember;
+  if (k === 'p') {
+    ls.set('p983_tok', r.token, keep);
+    try { localStorage.setItem('p983_act', String(Date.now()));
+      if (pin && window.crypto && crypto.subtle) { const s = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('p983_pinh', JSON.stringify({ u: r.user.uid, s: s, h: await sha256(s + ':' + r.user.uid + ':' + pin) })); } } catch (e) { }
+  } else { ls.set('j3-token', r.token, keep); ls.set('j3-user', JSON.stringify(r.user), keep); }
+  const sess = hubSess(); sess.m[k] = 1; sess.name = sess.name || (r.user && r.user.name) || ''; ls.set('nemi-sess', JSON.stringify(sess), keep);
+}
+function hubSess() { try { const s = JSON.parse(ls.get('nemi-sess') || 'null'); if (s && s.m) return s; } catch (e) { } return { m: {}, name: '' }; }
+function hasTok(k) { return !!ls.get(k === 'p' ? 'p983_tok' : 'j3-token'); }
+function members() { return ORDER.filter(hasTok); }
+function signOutAll() { ['p983_tok', 'p983_pinh', 'p983_act', 'j3-token', 'j3-user', 'nemi-sess'].forEach(ls.del); }
+
+/* ---------- الشاشات ---------- */
+function head(t) { return '<div class="logo"><img src="brand/icon-192.png" alt="NEMI"><h1>NEMI</h1></div>' + (t ? '<p class="lede">' + t + '</p>' : ''); }
+function render() {
+  const b = $('#box'), err = L.err ? '<div class="err">' + esc(L.err) + '</div>' : '', btn = (txt, act) => '<button class="btn" data-act="' + act + '"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'لحظة…' : txt) + '</button>';
+  const mem = ORDER.filter(k => L.who[k] && L.who[k].member), first = mem.length ? L.who[mem[0]].first : '';
+  const pinLen = mem.indexOf('p') > -1 ? 6 : 4;
+  let h = '';
+  if (L.step === 'pick') {
+    const m = members(), sess = hubSess();
+    h = head(esc('أهلاً ' + (sess.name ? sess.name.replace(/^(د\.|Dr\.?)\s*/i, '').split(' ')[0] : '') + ' 👋')) + '<div class="cards">' +
+      m.map(k => '<a class="card" href="' + SYS[k].path + '" data-go="' + k + '"><span class="ic ' + k + '">' + ICON[k] + '</span><b>' + SYS[k].name + '</b></a>').join('') +
+      '</div><button class="link" data-act="out">Sign out</button>';
+  } else if (L.step === 'id') {
+    h = head('ادخل برقمك الوظيفي أو رقم جوالك') + '<div class="field"><input id="fId" inputmode="numeric" autocomplete="username" placeholder="مثلاً 16567" value="' + esc(L.id) + '"></div>' + err + btn('Next', 'id');
+  } else if (L.step === 'pin') {
+    const noPin = mem.every(k => !L.who[k].hasPin);
+    const tmp = mem.indexOf('p') > -1 ? '<button class="link" data-act="temp">معايا كود مؤقت من مدير الصيدلية</button>' : '';
+    if (noPin) h = head(esc('أهلاً ' + first + ' 👋')) + '<p class="note">ده أول دخول ليك. هنبعتلك كود على إيميلك علشان نتأكد إنه إنت، وبعدين تختار PIN واحد لكل المنصات.</p>' + err + btn('Send code', 'send') + tmp + '<button class="link" data-act="back">رقم تاني</button>';
+    else h = head(esc('أهلاً ' + first + ' 👋')) + '<div class="field"><label for="fPin">' + esc('اكتب الـ PIN (' + pinLen + ' أرقام)') + '</label><input id="fPin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></div>' +
+      '<label class="check"><input type="checkbox" id="fRem"' + (L.remember ? ' checked' : '') + '> افتكرني على الجهاز ده 30 يوم</label>' + err + btn('Sign in', 'pin') +
+      '<button class="link" data-act="forgot">نسيت الـ PIN؟</button>' + tmp + '<button class="link" data-act="back">مش أنا — رقم تاني</button>';
+  } else if (L.step === 'sync') {
+    const o = L.sync.other;
+    h = head('خطوة واحدة ونوحّد الـ PIN') + '<p class="note">' + esc('الـ PIN اللي كتبته شغال في «' + SYS[L.sync.ok].name + '» بس مش في «' + SYS[o].name + '». اكتب PIN «' + SYS[o].name + '» القديم مرة واحدة، وبعد كده هيبقى عندك PIN واحد للمنصتين.') + '</p>' +
+      '<div class="field"><input id="fOld" class="pin" type="password" inputmode="numeric" maxlength="6"></div>' + err + btn('Save', 'sync') +
+      '<button class="link" data-act="skip">' + esc('افتح «' + SYS[L.sync.ok].name + '» دلوقتي، وأوحّد بعدين') + '</button>';
+  } else if (L.step === 'code') {
+    h = head(esc(L.reset ? 'استرجاع الـ PIN' : 'أول دخول')) + '<p class="note">' + esc(L.tempCode ? 'اكتب الكود المؤقت اللي مدير الصيدلية بعتهولك.' : 'بعتنا كود من 6 أرقام على إيميلك ' + (L.mail || '') + '. الكود صالح 10 دقايق.') + '</p>' +
+      '<div class="field"><input id="fCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="الكود"></div>' + err + btn('Next', 'code') + '<button class="link" data-act="back">Back</button>';
+  } else if (L.step === 'newpin') {
+    h = head('اختار PIN جديد') + '<p class="note">' + esc('PIN واحد من ' + pinLen + ' أرقام لكل المنصات اللي إنت فيها. ما تستخدمش أرقام سهلة زي 123456.') + '</p>' +
+      '<div class="field"><input id="fNew" class="pin" type="password" inputmode="numeric" maxlength="' + pinLen + '" autocomplete="new-password"></div><div class="field"><input id="fNew2" class="pin" type="password" inputmode="numeric" maxlength="' + pinLen + '" placeholder="تاني للتأكيد"></div>' +
+      '<label class="check"><input type="checkbox" id="fRem"' + (L.remember ? ' checked' : '') + '> افتكرني على الجهاز ده 30 يوم</label>' + err + btn('Save', 'newpin');
+  } else h = '<div class="spin"></div>';
+  b.innerHTML = h + '<p class="ver">NEMI ' + HUB_VERSION + '</p>';
+  const f = b.querySelector('input:not([type=checkbox])'); if (f && !L.busy) setTimeout(() => f.focus(), 30);
+}
+function go(k) { try { localStorage.setItem('nemi-section', k); } catch (e) { } location.href = SYS[k].path; }
+function afterLogin() {
+  const m = members(); if (!m.length) { L.step = 'id'; render(); return; }
+  const want = Q.get('go'); if (want && m.indexOf(want) > -1) { go(want); return; }
+  if (m.length === 1) { go(m[0]); return; }
+  L.step = 'pick'; render();
+}
+
+/* ---------- الدخول ---------- */
+async function doId() {
+  const id = digits($('#fId').value); if (!id) { L.err = 'اكتب رقمك الوظيفي أو جوالك.'; render(); return; }
+  L.id = id; L.busy = true; L.err = ''; render();
+  const res = await Promise.all(ORDER.map(k => api(k, 'nemi.who', { uid: id }).then(r => [k, r]).catch(e => [k, { member: false, msg: e.message, down: true }])));
+  L.who = {}; res.forEach(([k, r]) => { L.who[k] = r; });
+  L.busy = false;
+  const mem = ORDER.filter(k => L.who[k].member);
+  if (!mem.length) { const any = ORDER.map(k => L.who[k]).find(r => r.down) || ORDER.map(k => L.who[k]).find(r => r.msg && !/مش متسجّل/.test(r.msg)); L.err = any ? any.msg : 'الرقم ده مش متسجّل في أي منصة. كلّم مدير الصيدلية أو مدير التدريب.'; render(); return; }
+  L.step = 'pin'; render();
+}
+async function doPin() {
+  const pin = digits($('#fPin').value), rem = $('#fRem'); L.remember = !rem || rem.checked;
+  const mem = ORDER.filter(k => L.who[k].member), withPin = mem.filter(k => L.who[k].hasPin);
+  if (pin.length < 4) { L.err = 'اكتب الـ PIN.'; render(); return; }
+  L.busy = true; L.err = ''; L.pin = pin; render();
+  const res = await Promise.all(withPin.map(k => api(k, 'auth.pin', { uid: L.who[k].uid, pin: pin, remember: L.remember, nemi: 1 }).then(r => [k, r, null]).catch(e => [k, null, e])));
+  const ok = res.filter(x => x[1]), bad = res.filter(x => x[2]);
+  for (const [k, r] of ok) await saveTok(k, r, pin);
+  if (!ok.length) { L.busy = false; L.err = (bad.find(x => x[0] === 'p') || bad[0])[2].message; render(); return; }
+  const pass = ok[0][1].pass;
+  // المنصة اللي لسه ما اختارش فيها PIN: بنستخدم نفس الـ PIN بتصريح المنصة التانية
+  for (const k of mem.filter(k => !L.who[k].hasPin)) {
+    try { if (k === 'p' && pin.length !== 6) throw new Error('need6'); const r = await api(k, 'nemi.setPin', { uid: L.who[k].uid, pass: pass, pin: pin, remember: L.remember }); await saveTok(k, r, pin); } catch (e) { }
+  }
+  const wrong = bad.filter(x => /غلط/.test(x[2].message) && !/اتقفل|محاولات كتير/.test(x[2].message));
+  L.busy = false;
+  if (wrong.length) { L.sync = { ok: ok[0][0], other: wrong[0][0], okTok: ok[0][1].token }; L.step = 'sync'; L.err = ''; render(); return; }
+  afterLogin();
+}
+async function doSync() {
+  const old = digits($('#fOld').value), s = L.sync, o = s.other; if (old.length < 4) { L.err = 'اكتب الـ PIN القديم.'; render(); return; }
+  L.busy = true; L.err = ''; render();
+  try {
+    if (o === 't') {   // التدريب: نخليه نفس PIN الصيدلية
+      const a = await api('t', 'auth.pin', { uid: L.who.t.uid, pin: old, remember: L.remember, nemi: 1 });
+      const r = await api('t', 'nemi.pinSet', { token: a.token, old: old, pin: L.pin, remember: L.remember }); await saveTok('t', r, L.pin);
+    } else {           // الصيدلية هي الأساس (6 أرقام): PIN الصيدلية بيبقى PIN التدريب كمان
+      const a = await api('p', 'auth.pin', { uid: L.who.p.uid, pin: old, remember: L.remember, nemi: 1 }); await saveTok('p', a, old);
+      const r = await api('t', 'nemi.pinSet', { token: s.okTok, old: L.pin, pin: old, remember: L.remember }); await saveTok('t', r, old);
+    }
+    L.busy = false; afterLogin();
+  } catch (e) { L.busy = false; L.err = e.message; render(); }
+}
+// أول دخول أو نسيت الـ PIN: الكود بيتبعت من المنصة الأساسية (الصيدلية لو موجود فيها)
+function primary() { const mem = ORDER.filter(k => L.who[k].member); return mem.find(k => L.who[k].email) || mem[0]; }
+async function doSend(reset) {
+  L.reset = !!reset; L.tempCode = false; const k = primary(); L.busy = true; L.err = ''; render();
+  try { const r = await api(k, 'auth.sendCode', { uid: L.who[k].uid }); L.mail = r.email || L.who[k].email; L.codeSys = k; L.step = 'code'; }
+  catch (e) { L.err = e.message; }
+  L.busy = false; render();
+}
+async function doCode() {
+  const code = digits($('#fCode').value), k = L.codeSys; if (code.length < 4) { L.err = 'اكتب الكود.'; render(); return; }
+  L.busy = true; L.err = ''; render();
+  try { const r = await api(k, 'auth.verifyCode', { uid: L.who[k].uid, code: code }); L.ticket = r.ticket || r.setupToken; L.step = 'newpin'; }
+  catch (e) { L.err = e.message; }
+  L.busy = false; render();
+}
+async function doNewPin() {
+  const a = digits($('#fNew').value), b = digits($('#fNew2').value), rem = $('#fRem'); L.remember = !rem || rem.checked;
+  const mem = ORDER.filter(k => L.who[k].member), need = mem.indexOf('p') > -1 ? 6 : 4;
+  if (a.length !== need) { L.err = 'الـ PIN لازم يكون ' + need + ' أرقام.'; render(); return; }
+  if (a !== b) { L.err = 'الرقمين مش زي بعض.'; render(); return; }
+  L.busy = true; L.err = ''; render();
+  const k = L.codeSys;
+  try {
+    const r = await api(k, 'auth.setPin', k === 'p' ? { uid: L.who.p.uid, ticket: L.ticket, pin: a, remember: L.remember, nemi: 1 } : { setupToken: L.ticket, pin: a, remember: L.remember, nemi: 1 });
+    await saveTok(k, r, a);
+    for (const o of mem.filter(x => x !== k)) { try { const r2 = await api(o, 'nemi.setPin', { uid: L.who[o].uid, pass: r.pass, pin: a, remember: L.remember }); await saveTok(o, r2, a); } catch (e) { L.later = e.message; } }
+    L.busy = false; afterLogin();
+  } catch (e) { L.busy = false; L.err = e.message; render(); }
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  const el = e.target.closest('[data-act]'); if (!el || L.busy) return;
+  const a = el.dataset.act;
+  if (a === 'id') doId(); else if (a === 'pin') doPin(); else if (a === 'sync') doSync(); else if (a === 'send') doSend(false); else if (a === 'forgot') doSend(true);
+  else if (a === 'code') doCode(); else if (a === 'newpin') doNewPin();
+  else if (a === 'skip') afterLogin();
+  else if (a === 'temp') { L.codeSys = 'p'; L.tempCode = true; L.reset = true; L.err = ''; L.step = 'code'; render(); }
+  else if (a === 'back') { L.step = 'id'; L.err = ''; render(); }
+  else if (a === 'out') { signOutAll(); L.step = 'id'; L.id = ''; L.who = {}; render(); }
+});
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches('input')) return; const b = $('#box .btn'); if (b) b.click(); });
+
+/* ---------- البداية ---------- */
+(function start() {
+  if (Q.has('logout')) { signOutAll(); history.replaceState(null, '', location.pathname); }
+  const gone = Q.get('expired'); if (gone === 'p') ['p983_tok', 'p983_pinh'].forEach(ls.del); if (gone === 't') ['j3-token', 'j3-user'].forEach(ls.del);
+  if (gone) { history.replaceState(null, '', location.pathname); L.step = 'id'; render(); return; }
+  const m = members();
+  if (m.length) {
+    const last = (() => { try { return localStorage.getItem('nemi-section'); } catch (e) { return ''; } })();
+    if (m.length === 1 && !Q.has('pick')) { go(m[0]); return; }
+    if (Q.has('go') && m.indexOf(Q.get('go')) > -1) { go(Q.get('go')); return; }
+    L.step = 'pick'; render(); return;
+  }
+  L.step = 'id'; render();
+})();
+if ('serviceWorker' in navigator) { /* مفيش service worker هنا — كل منصة بتشتغل بطريقتها */ }
+</script>
+</body>
+</html>
